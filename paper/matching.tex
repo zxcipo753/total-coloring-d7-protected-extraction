@@ -1,0 +1,62 @@
+\section{Matching certificates and quartic closures}\label{matchsec}
+At width four put $T=\{v:d_Q(v)+\ind_S(v)=4\}$ and $S_a=f^{-1}(a)$. Call $T$ the tight set. If a matching of $H_a=Q-S_a$ covers $U_a=T-S_a$, color it $a$, erase the $a$ labels, and delete the matching. The remaining augmented graph is subcubic. Its precolored leaf edges are a matching in the four remaining colors, so \cite[Theorem 8]{ed} completes it. Components can choose $a$ independently.
+
+We use the following form of Tutte's theorem \cite{tutte}. Write $o_U(H-Y)$ for the number of odd components contained entirely in $U$. A matching covers $U$ if and only if $o_U(H-Y)\le |Y|$ for all $Y$. To see sufficiency add a clique of order $|H|$ adjacent to all vertices outside $U$. If a clique vertex survives deletion, the components meeting optional vertices merge into one, contributing at most one extra odd component. Parity absorbs this extra component in the equality case. If the whole clique is deleted the bound is automatic. A covering matching extends to a perfect matching in the enlargement by matching exposed vertices into the clique and pairing the remainder.
+
+\head{Four ordinary colors along a path}
+Identify four colors with $F=\F$. The two colors avoiding distinct labels $b,d$ have sum $b\oplus d$. Start at $v_0$ with color $c\ne f(v_0)$ already used. Write $D=c\oplus f(v_0)$. As long as no edge has label difference $D$, the only reachable last color at $v_i$ is $f(v_i)\oplus D$: the prior color removes one of the two possibilities. At the first edge of difference $D$ the preceding color equals the next label, releasing both choices. Both remain reachable thereafter. More generally equal adjacent labels give lists of size three and also release the choice. On a cycle, any legal color on one edge with differently labeled ends $u,v$ can be prescribed. Going around from that color $h$, either the choice becomes free or the final forced color is $h\oplus f(u)\oplus f(v)\ne h$. Missing labels can be filled temporarily, making the prescribed ends different and avoiding $h$ there. Without a pin, any cycle with four labels, even temporarily improper ones, extends: unequal adjacent lists allow a greedy start at a color outside the last list, and identical two-element lists force alternating complementary labels on an even cycle. Identical larger lists also suffice.
+
+\begin{lemma}[One prescribed ordinary edge]\label{oneedge}
+Suppose $d_R+\ind_S\le3$, with four ordinary colors for all labels and edges. Labels may repeat on neighboring vertices. A legal color on one edge $e$ extends provided its ends do not both have the same label.
+\end{lemma}
+\begin{proof}
+Trace the maximal chain through $e$ with interior vertices of degree two. A cycle component is covered above. For a chain with distinct ends, color from $e$ outwards using lists of size at least two. At each end of degree three replace the last chain edge by a leaf of its chosen color. Such ends were unlabeled, so the new precolored leaf matching extends by \cite[Theorem 8]{ed}. If the chain returns to one degree-three vertex $z$, it forms a cycle with one exit $zz'$. Color the cycle keeping $e$ fixed, and choose the exit color avoiding the two cycle colors and the possible label at $z'$. Delete the private cycle and prescribe this exit in the smaller graph. Its end $z$ is unlabeled, so induction on the number of edges applies.
+\end{proof}
+
+\begin{theorem}[One-defect matching criterion]\label{one}
+Suppose a matching of $H_a$ covers $U_a$ except for one labeled cubic vertex $t$, which has a neighbor without a label or with label $a$. Then the width-four input extends.
+\end{theorem}
+\begin{proof}
+Give the matching color $a$ and erase $a$ labels. If all neighbors of $t$ are now unlabeled, give its star the three ordinary colors other than $f(t)$ and replace the star by three precolored leaves at distinct neighbors. Apply \cite[Theorem 8]{ed}. Otherwise choose an unlabeled neighbor $x$ and a labeled neighbor $w$. Reserve $h=f(w)$ on $tx$, delete $tx$ and temporarily label $x$ with $h$. Now the augmented degree is at most three. The edge $tw$ automatically avoids $h$. Prescribe on the third edge $tz$ a color avoiding $h,f(t)$ and any label at $z$. Its ends have different labels if both labeled. Lemma~\ref{oneedge} completes the graph and $tx$ can be restored.
+\end{proof}
+
+If $A\subseteq U_a$ is the set of eligible exceptions, the exact criterion for this matching step is
+\[
+ o_{U_a}(H_a-Y)\le |Y|+1,\qquad o_{U_a-A}(H_a-Y)\le |Y|\quad\text{for all }Y .
+\]
+Indeed add an optional vertex adjacent just to $A$ and distinguish whether it is deleted. For several defects we shall use the following simultaneous repair (R$'$). After assigning the matching and erasing $a$ labels, suppose all uncovered tight vertices $t$ are labeled cubic vertices with distinct unlabeled helpers $x_t$ adjacent to them. Remove $tx_t$ and temporarily label $x_t$ with $h_t\ne f(t)$ in the ordinary palette. If both remaining neighbors of each $t$ now have label $h_t$, the remaining leaf matching extends and all deleted edges can simultaneously take their reserved colors. A second sufficient condition is that exterior neighbors of the defect set are unlabeled and each touches at most one defect. Color the internal defect edges legally in the four ordinary colors if possible (always possible at internal maximum degree two by the path and cycle rules). Complete each defect star, delete the defects and transfer the external colors to private leaves. The subcubic theorem applies again.
+
+\begin{theorem}[Five quartic vertices]\label{five}
+A connected bridgeless input for 1A with at most five degree-four vertices extends. More generally the same holds with bridges if all vertices of internal degree four in the components obtained by deleting the bridges lie in one such component and number at most five.
+\end{theorem}
+\begin{proof}
+In a nontrivial bridgeless component let $W$ be the quartic vertices and $U$ the vertices of degree at least three. Complete the labels greedily on vertices of degree at most three using four colors. For the unused fifth color add an optional vertex $s$ adjacent to cubic vertices having a neighbor in $W$. Seek a matching covering $U$ in this auxiliary graph. A quartic regular component has no labels and Vizing's theorem \cite{vizing} suffices there.
+
+If the deletion includes $s$, let $Y$ be the original deleted vertices. For $Y\ne\varnothing$, every pure required odd component has boundary at least three if all cubic, at least two otherwise. Charging the loss of one to an interior quartic vertex, and the extra outgoing capacity at $Y$ to $W\cap Y$, gives $3(q-|Y|)\le|W|\le5$ for the count $q$. For $Y=\varnothing$ connectedness gives $q\le1$. If $s$ survives, a pure required component has no cubic vertex adjacent to a quartic vertex, so is entirely cubic or entirely quartic. Let their odd counts be $c,p$, and $b=|Y\cap W|$. Cubic components can only send edges to nonquartic vertices of $Y$, so $c\le|Y|-b$ for nonempty $Y$. If $q=c+p>|Y|$, then $p>b$. Were all quartic boundaries at least four, $3q+p\le3|Y|+b$, impossible. A two-edge quartic boundary needs at least five vertices by simplicity and parity. It exhausts $W$, hence $p=1,b=0$ and $3q-1\le3|Y|$, again impossible. With $Y$ empty, a pure odd whole component is excluded by a surviving helper edge, a low-degree vertex or cubic parity. The resulting matching leaves at most one qualified defect on removal of $s$, so Theorem~\ref{one} applies. For bridges, root at the exceptional component and use the port extension proved in Section~\ref{cubicsec}.
+\end{proof}
+
+\begin{theorem}[Grouped quartic neighbors, W]\label{group}
+Let $Q$ be connected, bridgeless, of maximum degree at most four, and four-edge-colorable. Partition $W$ into groups of size at most two. A matching covers $W$ and assigns every exposed cubic vertex a quartic neighbor in a distinct group. It may minimize the number $\delta_U$ of exposed vertices of $U$, with
+\[
+                   \delta_U\le\max(1,\lfloor |W|/3\rfloor).
+\]
+\end{theorem}
+\begin{proof}
+Add one optional vertex per group, adjacent to all cubic neighbors of the group. Delete $x$ original and $y$ optional vertices. For $x>0$ let $c,p,m$ count required odd components that are all cubic, all quartic or mixed, and $q=c+p+m$. Their boundary sizes are at least $3,4,2$, respectively. For the second bound, each old matching covers the quartic shore and must leave it an odd number of times. Let $a$ count deleted quartic vertices and $b$ those among them whose optional vertex is deleted. A pure cubic component cannot meet a surviving group by adjacency. Each mixed component contains a cubic--quartic pair with its group deleted. Thus $b+m\le2y$ and
+\[
+ 3q+p-m\le3x+a,\qquad 3c\le3(x-a)+4b.
+\]
+Adding the first inequality to $q=c+p+m\le x-a+4b/3+p+m$ gives $4q\le4x+4b/3+2m\le4x+4y$. For $x=0$ at most one pure component occurs. With $y=0$ a mixed whole component meets a helper, a cubic regular component has even order, and a quartic regular component has a perfect color class. Tutte's criterion gives the assertion on deleting the optional edges. The same proof allows one excluded quartic vertex, provided an odd whole required component still has a cubic--quartic edge to an included group: now $b+m\le2y+1$, and integrality suffices.
+
+Compare the resulting matching with one covering more required vertices. A positive-gain alternating component is a path and loses no covered required vertex, since only its endpoints change status. Switching such paths preserves the assignments to the shrinking defect set and attains $\delta_U$. Adding edges until maximal also makes the exposed vertices independent. In the original graph the first boundary inequality still holds and $a+m\le|W|$. Hence $q\le x+\lfloor|W|/3\rfloor$ for $x>0$. For $x=0$ use $q\le1$. Add $\max(1,\lfloor|W|/3\rfloor)$ optional vertices each adjacent to all of $U$. Applying the covering criterion and removing these vertices proves the bound.
+\end{proof}
+
+\begin{cor}[W7]
+On a connected bridgeless four-edge-colorable graph of odd order with degrees in $\{3,4\}$ and at most eight quartic vertices, 1A holds. This includes seven quartic vertices, since the number of cubic vertices is even.
+\end{cor}
+\begin{proof}
+Here $U=V(Q)$, so $\delta_U$ is odd and at most two. The single exposed cubic vertex has an unlabeled quartic neighbor by Theorem~\ref{group}. Apply Theorem~\ref{one} with the free color.
+\end{proof}
+
+\head{Attaching paths to a colored core}
+A further 1B closure preserves every color on a given core. Add paths with new disjoint interiors, ends on the core, and lengths at least three, allowing a return to the same end, subject to the augmented degree bound. At an old vertex with $s$ new ports, at least $s+1$ colors remain. Each new endpoint edge forbids at most one additional label. Choose distinct colors there by Hall's condition. Every interior edge has at least three list colors, so greedy coloring from one end leaves a choice even at the last edge. Length-two paths can also be included if each endpoint-edge list has size at least two. Use a bipartite graph with core vertices on one side, a common new vertex for each length-two path and separate leaves for longer paths. Each list has size at least the larger endpoint degree, so the local bipartite list theorem \cite{bkw} gives all port colors simultaneously.

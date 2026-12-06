@@ -1,0 +1,34 @@
+\section{Finite certificates and archived censuses}\label{evid}
+The universal quantifiers in Theorems~\ref{extract} and~\ref{three} depend on the reductions to finite contact words and finite path relations. The supplied Python checkers verify the resulting finite lemmas. The matching cuts, the host formulas, the bridge induction and the unbounded families have mathematical proofs above. Evaluating a construction at several orders tests its implementation. There is no proof-assistant certification of the theorems in this paper.
+
+\head{Checks repeated for this release}
+For the 657 cubic records, counting one record per input labeling, the optimum of $s(G,f,a,P)$ over all five colors and all perfect matchings is zero on 626, three on 30, and four on one. A single acyclic witness certifies zero. For each of the 30, in every color there is an ordinary vertex whose three neighbors have that color; two pairs of those neighbors lie with it on alternating four-cycles of the incidence graph between that color class and its neighbors. Regardless of the matching, the vertices of each such four-cycle are mutually reachable: with zero or one matching edge its remaining edges connect the whole cycle, and with two opposite matching edges contraction leaves opposite arcs. The ordinary vertex's matching edge closes inside their union. This gives the lower bound of three and a stored matching attains it.
+
+For the exceptional 60-vertex input (\texttt{fresh-60-8}), enumerating all 32768 perfect matchings and minimizing over colors for each gives
+\[
+\begin{array}{c|rrr}
+\min_a s(G,f,a,P)&4&5&6\\ \hline
+\text{number of perfect matchings}&15018&17516&234 .
+\end{array}
+\]
+There is also a separate unsatisfiability certificate for each color at bound three. Exactly-one constraints choose a matching. An incident nonmatching edge permits travel in either direction, and a matching edge only from ordinary to left. Clauses propagate reachability from each left vertex. If it reaches its own partner and three other left vertices are mutually reachable with it, a clause forbids that assignment. True reachability gives a satisfying assignment whenever the bound is achievable. Conversely any allowed assignment contains all true reachabilities, enforcing the bound. Both CaDiCaL and Glucose gave UNSAT in the archived search. The fresh check regenerates the five formulas from the graph, checks equality with the archived clauses, and verifies each added clause by reverse unit propagation, ending at the empty clause. The five DRAT traces have $11,9,85,10,12$ steps, respectively. The edge coloring itself is feasible.
+
+The fresh suite also checks $657\cdot5=3285$ fixed-matching colorings, expands 1920 four-color kernels, and checks 350 one-bridge shores with 1400 legal pins. It replays the two width obstructions, the matching duals and the three-move example. For the host constructions it checks the nine-total-colorings at the tested orders edge by edge. The table records elapsed wall time and peak resident bytes per child in one sequential run of the Python standard-library suite on arm64 macOS 26.5.2, CPython 3.12.14. Full SHA-256 digests of all verifier sources and data are in the distribution manifest.
+\input{measurements}
+
+\head{Archived exhaustive enumeration through order thirteen}
+For a minimal failed input, greedily label all vertices of degree at most three with up to four colors when needed. A leaf can be restored greedily, and the edge between two degree-two vertices can be put back since the ends forbid at most four colors in total. Thus the search can use connected graphs of minimum degree two with no adjacent degree-two vertices, apart from trivial base cases. On a bridge, the smaller shore uses the port census and the other shore the smaller-order assertion. Labels are enumerated up to permutation. For large orders a completed independent color class is tested by a covering matching, pruning every completion where it succeeds. The remaining cases were searched for five-edge-colorings and the witnesses checked on the edge lists.
+
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Archived enumeration & Graphs after filtering & Explicit label or port trials\\\midrule
+Canonical labels, orders 1--11 & \multicolumn{1}{c}{multiple orders} &115\,189\,868\\
+Order 12, five matching tests failed &2\,641\,309&1\,303\,159\\
+Order 13, five matching tests failed &27\,815\,397&95\,745\,485\\
+Single incoming port, orders 1--10 &\multicolumn{1}{c}{multiple orders}&290\,241\,221\\\bottomrule
+\end{tabular}
+\end{center}
+The archive records zero failures. At order thirteen the input contained 34734530 connected isomorphism types of degrees two through four, and 70479152 of the remaining label trials used at most four colors. The unrooted trial counts sum to 212238512. Including the separate port tests gives 502479733, with no inference that these are distinct underlying graphs. These finite results cover 1A and 1B through thirteen vertices.
+
+\head{Archived larger-order experiments}
+Two encodings (five indicator variables per edge with CaDiCaL and three binary variables per edge with Glucose) gave extensions for 8224 records at orders 13--60. The main batch had 7392 records, including 5472 with an exhibited cut obstruction for every color. The fixed-shore and large-deficiency batches added 640 and 192 records, all with five obstructions. The combined five-obstruction count is 6304. The batches were not deduplicated up to isomorphism. These directed experiments give no exhaustive order bound. The distribution includes transcribed counts and SHA-256 fingerprints of the archived result records. The large enumeration and dual-solver searches were not repeated for this release.

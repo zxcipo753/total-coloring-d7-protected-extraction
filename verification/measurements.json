@@ -1,0 +1,70 @@
+{
+  "platform": "arm64 macOS 26.5.2",
+  "python": "CPython 3.12.14",
+  "suite_manifest_sha256": "bd688695680faaaaa129a6a0f58a3bc92713df48a2229a4db7aa7da707ceb633",
+  "suite_manifest": [
+    "2caa170ac1dd8d70f3454553f0dec1323a598a0289475e8c077b4b887a0f4e0b  verify.py",
+    "e2464a60ad5fe40a548d64f62240df39a013041084e685f02749a3c2a8272dd6  verification/class_two.py",
+    "fdc7e24af91b27a271fcd065aceff511d0188234743bb0bc37ac1f5fdf0cdc16  verification/component_formula.py",
+    "139a5b036437debf4fcf6d55554eda4d323725615a83da12e7f9b6d3bc89c301  verification/component_proofs.json.gz",
+    "303f608c059dba2e151fe0a645b087239343769ce55fb0bf88555574defa720f  verification/cubic_instances.jsonl.gz",
+    "eec19fd5f8d467d3645b9f5e1f3d1bc1eaffba822782fb3a1ed8ac685a770193  verification/deficiency_examples.json",
+    "369fd704f77683dff958153cc948a28b93ce329dc117e916a924e1de84b0df3e  verification/dependencies.py",
+    "e1c4f596e1cf389f13a47a3b84511a2b6520b93c00bf2f95b1b57130bcef4c16  verification/finite_examples.py",
+    "d13bc216942d6b03d224beacd87f9ddc62c2861dd6355fe7a2ecd7d1bbe2c8d2  verification/hosts.py",
+    "1adaa9d0cdafdd78eb7bc588d0171c661aacf58aec205d4bd3b053c2615da0de  verification/interfaces.py",
+    "4a40a5b1ceb7b01de0c628f645e54e508f89c34375683ffc0253f889341ffeb4  verification/kernel_witnesses.jsonl.gz",
+    "9385173417cd575785509527c16b70a427f1cb7c19c4512a0aeb413a5290320f  verification/marking.py",
+    "5fe844f1198950d0d3f97fe346eb00c6365ba7c216ab1885f48588d3b724b1b0  verification/marking_tables.json.gz",
+    "56960d65841cad9c366e04f8232af5da006a511d8341de36c79a429d32142570  verification/matching_limit.json",
+    "d09baa6da8db7118e37d4b7dc2779d615b6d5e8e0b935acaac015f9a4ea394e0  verification/matching_witnesses.jsonl.gz",
+    "3a12d3ff8c4ff86823230971a10184bdb62ce5b34b726828d608bcd8d12f9578  verification/maximal_classes.py",
+    "73e304a2a05a41a36004a2bfe49e19fbf486a24ad6ef6ae997bb8fa468a04696  verification/port_witnesses.jsonl.gz",
+    "8113bb9b1ca45815b03fc8b43c7e9f94d45a6eff65608708338dc3f27946d2d3  verification/repair_example.json",
+    "69cf7d6c3bfba962377e0bbdcf5d8debb964a63e180e438cb2ec9f0ee925f0d8  verification/residual.py",
+    "8abbac9a367336be363f10bc29081a41ea89be0659db4362748ffe603dd780f1  verification/shore_witnesses.jsonl.gz",
+    "198705404e391861802eacff7b8f7cb6d71aeba0aa6a9d7bb830029298b57383  verification/width_examples.json"
+  ],
+  "checks": [
+    {
+      "check": "marking",
+      "elapsed_ns": 150684834,
+      "peak_rss_bytes": 20873216
+    },
+    {
+      "check": "hosts",
+      "elapsed_ns": 57318667,
+      "peak_rss_bytes": 22265856
+    },
+    {
+      "check": "residual",
+      "elapsed_ns": 35868209,
+      "peak_rss_bytes": 20070400
+    },
+    {
+      "check": "maximal_classes",
+      "elapsed_ns": 48612042,
+      "peak_rss_bytes": 17350656
+    },
+    {
+      "check": "class_two",
+      "elapsed_ns": 65596375,
+      "peak_rss_bytes": 28295168
+    },
+    {
+      "check": "interfaces",
+      "elapsed_ns": 1609670875,
+      "peak_rss_bytes": 17596416
+    },
+    {
+      "check": "dependencies",
+      "elapsed_ns": 1335168583,
+      "peak_rss_bytes": 24674304
+    },
+    {
+      "check": "finite_examples",
+      "elapsed_ns": 300836791,
+      "peak_rss_bytes": 17416192
+    }
+  ]
+}

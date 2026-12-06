@@ -1,0 +1,166 @@
+{
+  "archived_counts": {
+    "canonical_label_assignments": {
+      "1": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "2": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "3": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "4": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        0
+      ],
+      "5": [
+        1,
+        2,
+        9,
+        13,
+        9,
+        2
+      ],
+      "6": [
+        1,
+        6,
+        39,
+        87,
+        91,
+        38
+      ],
+      "7": [
+        2,
+        18,
+        179,
+        628,
+        901,
+        533
+      ],
+      "8": [
+        6,
+        86,
+        1252,
+        6029,
+        11161,
+        8861
+      ],
+      "9": [
+        16,
+        482,
+        10319,
+        65072,
+        151682,
+        151778
+      ],
+      "10": [
+        59,
+        3327,
+        98411,
+        793819,
+        2310091,
+        2902942
+      ],
+      "11": [
+        265,
+        26844,
+        1051973,
+        10653318,
+        38154073,
+        58785439
+      ]
+    },
+    "rooted_trials": {
+      "1": 1,
+      "2": 0,
+      "3": 9,
+      "4": 92,
+      "5": 753,
+      "6": 7474,
+      "7": 80440,
+      "8": 1089601,
+      "9": 16067483,
+      "10": 272995368
+    },
+    "filtered_trials": {
+      "12": {
+        "inputs": 3360794,
+        "adjacent_degree_two": 702449,
+        "bridge": 17036,
+        "examined_graphs": 2641309,
+        "uncovered_by_label_count": [
+          0,
+          7,
+          252,
+          70,
+          0,
+          1302830
+        ]
+      },
+      "13": {
+        "inputs": 34734530,
+        "adjacent_degree_two": 6784082,
+        "bridge": 135051,
+        "examined_graphs": 27815397,
+        "uncovered_by_label_count": [
+          10778,
+          500142,
+          6171190,
+          24899358,
+          38897684,
+          25266333
+        ]
+      }
+    },
+    "dual_solver": {
+      "principal": {
+        "records": 7392,
+        "five_cuts": 5472
+      },
+      "fixed shores": {
+        "records": 640,
+        "five_cuts": 640
+      },
+      "large deficiency": {
+        "records": 192,
+        "five_cuts": 192
+      }
+    }
+  },
+  "source_sha256": {
+    "direct orders 1 to 9": "10b5523a134b3b099dd84bbcd1f5e9ee5d2f6551c6795f94c0707c9e192ce24c",
+    "direct 10": "a0c6fc1d30f2eb0f2bdfe8a1c614631eaa9b4ca02d00b379a51f64f7cb52965f",
+    "direct 11": "9fe110ab07f40ffa2128427ed9db4c8ecc54f98e9fdc2b2303dc0f5723620fc6",
+    "port orders 1 to 8": "b2fdfd3033e831a9ddee1dd3dd724830d206edfb3b5a0a6ec78633a92fd7e101",
+    "port 9": "2073e785892984948b9a96815937542788948b9bbe0ff1023b56e2b8558d8575",
+    "port 10": "d9c90be69e9e6bf1a71de7ed3bdbc2e8c334662bb67b8952a46940fde13d71db",
+    "matching filter order 12": "175f6ec559220e9f7788f0de20025c4e5185004320a635465c47821ca1138f06",
+    "matching filter order 13": "f225a706cd1545a70a40b273f74b244d62d624183ba38fda7fbd70f58e6fdf78",
+    "principal SAT results": "5493af2882641012bf9bbed55a279a7bd33573318ba763bc0b209e84191e682d",
+    "principal archived dataset": "a411e1ca01f061adaa4d3aaf2448ef2f5d3fa217c569efce82e1fc6e7ecdc141",
+    "fixed shores SAT results": "032d319ba60e7b32a16cecfe5bce68d49d5267a560b5ed2f0b3f5823e4aeff93",
+    "fixed shores archived dataset": "5abc1de1114034b840a402d941ea827dd2cbbe96e3ff60bf9ec6ae733bb4801c",
+    "large deficiency SAT results": "3014b9001074173485f002b33d1f5a20daedb5bf9b9b7cf162cb966f2d514cf6",
+    "large deficiency archived dataset": "cad47eee3d93bc7623edb56f9fc13cb8708a336a7dbe6c3493b8c703e2447af4"
+  }
+}

@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.03in,vmargin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{needspace,etoolbox}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{194956}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Protected matchings and labeled edge-coloring at maximum degree seven},pdfauthor={Qian Peng and Peiwei Wu}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2^2}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\head}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\BeforeBeginEnvironment{theorem}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{prop}{\Needspace{6\baselineskip}}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{Protected matchings and labeled edge-coloring\\ at maximum degree seven}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}. ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+\qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each $d\ge6$, four edge-disjoint matchings can be extracted from any simple graph of maximum degree at most $d$ so that the residual degree is at most $d-3$. Every vertex attaining this bound can receive a missing matching color, with each color class independent in the original graph. At $d=7$ this reduces nine-total-coloring of four-colorable graphs to a five-edge-color extension problem with proper vertex labels. Its augmented degree bound $r=4$ is the only unsettled width. Extension holds through three and fails from five onward, even for two labels on an $r$-edge-colorable graph. We prove extension for subcubic graphs with four labels and for every prescribed subcubic five-coloring having a class of size at most three. We give quartic sufficient conditions and construct extendible examples with unbounded matching deficiencies or unbounded cyclic dependency components. Nine-total-colorability for general graphs of maximum degree at most seven, including the general four- and five-colorable cases, Conjectures 1A and 1B, and Hind's Problem 4.1 remain open.
+\end{abstract}
+
+\section{The residual problem}
+A total coloring assigns colors to vertices and edges. Adjacent vertices, incident edges, and an edge and either endpoint must have different colors. All graphs below are finite and simple unless specified otherwise. Wu and Peng obtained eight-total-colorings for four-colorable graphs of maximum degree at most six by rotating odd alternating cycles in a partial edge-coloring \cite{six}. At degree seven three of these cycles can meet at one vertex. Even after their marks are separated, four edges may remain at a vertex. The subcubic precolored-matching theorem of Edwards et al.\ \cite[Theorem 8]{ed} no longer colors the residual graph directly.
+
+For width $r$, take a graph $Q$, a subset $S$ of its vertices, a palette $K$ of size $r+1$, and a proper coloring $f:Q[S]\to K$ satisfying
+\[
+                   d_Q(v)+\ind_{S}(v)\le r .
+\]
+We seek a proper $K$-edge-coloring avoiding $f(v)$ at every $v\in S$. Attaching a private leaf at each labeled vertex and precoloring its edge with the label gives the \emph{augmented graph}. At width four, \emph{Conjecture 1A} asserts extension when $|\operatorname{im} f|\le4$ and \emph{Conjecture 1B} asserts it for arbitrary $f$. Write \emph{2A} for 1A restricted to four-edge-colorable inputs. Unqualified degrees refer to the underlying graph.
+
+\begin{theorem}[Four protected matchings]\label{extract}
+For $d\ge6$ and $\Delta(G)\le d$ there exist edge-disjoint matchings $M_1,\ldots,M_4$ such that $Q=G-\bigcup_i M_i$ has maximum degree at most $d-3$. Each vertex of residual degree $d-3$ can be marked with an $i$ missing there, and the vertices bearing any one mark are independent in $G$.
+\end{theorem}
+
+In degree seven, color the matching edges and marked vertices with the four protected colors. Restrict a four-coloring of the host to the remaining vertices and use it as an inner labeling in a disjoint palette of five. These vertices have residual degree at most three. A solution to 1A on this input completes the total coloring. The same implication uses 1B for a five-colorable host. Thus general nine-total-colorability for $\Delta\le7$, the general four- and five-colorable cases, and both residual conjectures remain open. Hind's Problem 4.1 asks whether \emph{every prescribed} proper five-coloring of a subcubic graph extends \cite[Problem 4.1]{hind}. It also remains open. We obtain a lower bound of twenty on the order of a counterexample.
+
+The protected matchings of Theorem~\ref{extract} need not come from a complete eight-edge-coloring. A matching in a residual graph can certify extension even when only a prescribed subset requires coverage. A fixed perfect matching in a cubic graph determines a more restrictive extension problem. Sections~\ref{matchsec}--\ref{barsec} treat these two matching conditions separately.
+
+\input{marking}
+\input{width}
+\input{matching}
+\input{cubic}
+\input{barriers}
+\input{hosts}
+\input{evidence}
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the degree-seven protected-matching and labeled edge-coloring extension problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+\begin{thebibliography}{9}
+\bibitem{alon} N. Alon, Combinatorial Nullstellensatz, \emph{Combin. Probab. Comput.} \textbf{8} (1999), nos.~1--2, 7--29. \href{https://doi.org/10.1017/S0963548398003411}{doi:10.1017/S0963548398003411}.
+\bibitem{bkw} O.~V. Borodin, A.~V. Kostochka and D.~R. Woodall, List edge and list total colourings of multigraphs, \emph{J. Combin. Theory Ser. B} \textbf{71} (1997), no.~2, 184--204. \href{https://doi.org/10.1006/jctb.1997.1780}{doi:10.1006/jctb.1997.1780}.
+\bibitem{brooks} R.~L. Brooks, On colouring the nodes of a network, \emph{Proc. Cambridge Philos. Soc.} \textbf{37} (1941), no.~2, 194--197. \href{https://doi.org/10.1017/S030500410002168X}{doi:10.1017/S030500410002168X}.
+\bibitem{ed} K. Edwards, A. Gir\~ao, J. van den Heuvel, R.~J. Kang, G.~J. Puleo and J.-S. Sereni, Extension from precoloured sets of edges, \emph{Electron. J. Combin.} \textbf{25} (2018), no.~3, P3.1. \href{https://arxiv.org/abs/1407.4339}{arXiv:1407.4339}.
+\bibitem{hind} H.~R. Hind, Recent developments in total colouring, \emph{Discrete Math.} \textbf{125} (1994), nos.~1--3, 211--218. \href{https://doi.org/10.1016/0012-365X(94)90162-7}{doi:10.1016/0012-365X(94)90162-7}.
+\bibitem{ms} V.~V. Mkrtchyan and E. Steffen, Maximum $\Delta$-edge-colorable subgraphs of class II graphs, \emph{J. Graph Theory} \textbf{70} (2012), no.~4, 473--482. \href{https://doi.org/10.1002/jgt.20629}{doi:10.1002/jgt.20629}.
+\bibitem{tutte} W.~T. Tutte, The factorization of linear graphs, \emph{J. London Math. Soc.} \textbf{22} (1947), 107--111. \href{https://doi.org/10.1112/jlms/s1-22.2.107}{doi:10.1112/jlms/s1-22.2.107}.
+\bibitem{vizing} V.~G. Vizing, On an estimate of the chromatic class of a $p$-graph, \emph{Diskret. Analiz} \textbf{3} (1964), 25--30.
+\bibitem{six} P. Wu and Q. Peng, Total eight-coloring of four-colorable graphs of maximum degree at most six, preprint (2026). \href{https://hexagonmath.org/2612.00491v1}{Hexagon 2612.00491v1}.
+\end{thebibliography}
+\end{document}

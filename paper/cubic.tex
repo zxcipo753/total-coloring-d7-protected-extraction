@@ -1,0 +1,89 @@
+\section{Subcubic extension with prescribed vertex colors}\label{cubicsec}
+A block in this section means a component left after deleting all bridges, including a singleton. In a nontrivial subcubic block $B$, all degrees are two or three. Let $U$ be its degree-three vertices. A matching covers $U$: every odd component wholly in $U$ after deletion of $Y$ has odd boundary at least three, paid for by $3|Y|$ incident edges. For empty $Y$ a cubic whole graph is even. The same count gives three useful variants at a degree-two port $\rho$.
+\begin{enumerate}
+\item In $B-\rho$ one can cover $U$, since $3|Y|+2<3(|Y|+1)$.
+\item If there is a second degree-two vertex, one can cover $U\cup\{\rho\}$ in $B$. At most one required odd component may have boundary two, and the empty deletion leaves an optional vertex.
+\item If $\rho$ is the unique degree-two vertex, $B-t$ has a perfect matching for every $t\ne\rho$. The odd-component count satisfies $3q-1\le3(|Y|+1)$ and $q\equiv|Y|\pmod2$, since $B$ is odd.
+\end{enumerate}
+
+\begin{theorem}[Subcubic 1A and its port version]\label{ports}
+A subcubic input for 1A extends at every order. A degree-two port of a bridgeless block accepts every prescribed incoming bridge color different from its label.
+\end{theorem}
+\begin{proof}
+Complete to four proper labels $F$ greedily, avoiding the incoming color as well when assigning a previously unlabeled port. Denote the free color by $a$. In a root block give a matching covering $U$ color $a$ and complete the remaining paths and cycles by the rules of Section~\ref{matchsec}. If the incoming color is $a$, use variant 1. For an ordinary incoming color $c$ and a second port, variant 2 leaves $\rho$ at a path end, where one of two edge colors avoids $c$.
+
+In the unique-port case set $D=c\oplus f(\rho)$ and distinguish edges of label difference $D$ from the others. The block is nonbipartite: its two hypothetical shores would have degree sums differing by $3j\pm1$. If every edge had difference $D$, the labels would alternate within one orbit of the translation by $D$. If none did, the two orbits would give a bipartition. Both types therefore occur. As $B-\rho$ is connected, some cubic vertex $t$ sees both types. Give a perfect matching of $B-t$ color $a$. What remains is a path from $\rho$ to $t$ attached to a cycle at $t$, and disjoint cycles. If the path's final color is forced, it equals $f(t)\oplus D$ and a cycle neighbor must have that label, since the path has no edge of difference $D$. Otherwise one may choose the label of a cycle neighbor different from the path predecessor's label: such a neighbor exists because $t$ sees both edge types. In either case one cycle edge automatically avoids the chosen color. Pin the other to a legal different color and complete the cycle.
+
+Process the bridge tree away from the root. At a parent endpoint the label and already colored edges exclude at most three colors. Choose one of the remaining colors avoiding the child's label, and apply the port assertion or continue at a singleton. This also works if each block uses its own four-label palette.
+\end{proof}
+
+For the bridge assertion of Theorem~\ref{five} an internally cubic port $x$ can have an incoming edge in the original graph, in which case it has no label. Fill all other labels locally with four colors. For an ordinary incoming color temporarily label $x$ with it, use the free matching covering internal cubic vertices and complete paths and cycles, allowing equal neighboring temporary labels. For incoming free color choose $xy$ in that matching, leave it ordinary and use the free color on the rest of the matching. In the complement of the whole matching, let $\beta$ be the label of a neighbor $w$ of $y$, or any color different from $f(y)$ if no such neighbor exists. Set $xy=\beta$ and temporarily label $x$ with $\beta$. Edge $yw$ avoids $\beta$ automatically. If there is another edge $yz$, pin it to a legal color different from $\beta$. Its ends are distinct from $x$ and have different labels. The cycle or path pin rule completes the coloring. This supplies the required port theorem for internally subcubic children.
+
+\subsection{Holding a perfect-matching color class fixed}
+Let $G$ now be cubic, $f:V(G)\to K$ proper, $a\in K$, $F=K-\{a\}$, $X=f^{-1}(a)$ and $P$ a specified perfect matching. The \emph{fixed-matching problem} (PM-4) asks for an extension with $a$-edge class \emph{exactly} the edges of $P$ disjoint from $X$. Removing $P$ leaves cycles $C$. Let $Z$ consist of the cycle edges incident with $X$ and the isolated ordinary matching partners needed as ports. Its nontrivial components are even paths with ordinary ends or even cycles. Contract them (and the isolated ports) and direct each remaining matching edge from the ordinary partner to its vertex of $X$. Denote the resulting dependency digraph by $D_Z$, retaining loops. A left vertex means a vertex of $X$ before contraction.
+
+\begin{lemma}\label{inner}
+The ordinary--ordinary cycle edges can be colored from $F$ so that on each $Z$ path, with endpoints $u,v$ and already used ordinary edge colors $p,q$ there, $\{f(u),p\}\ne\{f(v),q\}$. Given these inequalities, any prescribed input colors on the matching edges at left vertices permit coloring the $Z$ paths and cycles at those vertices, avoiding their inputs.
+\end{lemma}
+\begin{proof}
+Go around a cycle in the order of its ordinary--ordinary edges. Between successive choices $p,q$ forbid equality for consecutive edges or equality of the two displayed pairs across a gap. Each choice forbids at most one choice in either direction. Starting from one pinned edge, once both possibilities are reachable they remain so. In a forced step, writing $D=p\oplus f(u)$, the forbidden color at the next edge $vw$ is $f(v)\oplus D$, and the other choice is $f(w)\oplus D$. A full turn therefore returns the original pinned color in the forced case too. A cycle without such edges needs no choices.
+
+Temporarily label each left vertex with its input. Along an even path, two reachable colors at any step give all options thereafter. A failure can thus only arise from forced two-element lists with no label difference $D=p\oplus f(u)$. Every edge then crosses between the two orbits of translation by $D$. Even length puts the end labels in the same orbit. Failure would require $q=f(v)\oplus D$, giving identical endpoint pairs. The cycle case follows from the cycle list rule. At an ordinary vertex the available list before processing $Z$ has size $1+d_Z(v)$ after excluding its label and its ordinary cycle edges. Hence one color remains to send on an outgoing matching arc.
+\end{proof}
+
+\begin{theorem}[Three centers]\label{three}
+If $|X|\le3$, PM-4 holds for every prescribed $P$. For arbitrary $|X|$ it also holds whenever every cyclic strongly connected component of $D_Z$ contains at most two left vertices.
+\end{theorem}
+\begin{proof}
+Process strongly connected components in topological order. In an acyclic singleton the incoming colors are already fixed and Lemma~\ref{inner} applies. For a cyclic component retain the three incidences of each of its left stars. Replace prescribed incoming arcs by private right leaves with singleton lists. Each ordinary right vertex now supplies its list of size $1+d_Z$ to its incident edges, which must use different colors. Ends of each $Z$ path have distinct two-element lists. When the stars have been colored every outgoing arc can take the remaining color at its tail.
+
+Here is the finite lemma used for at most three stars. Give each star one distinguished matching socket and two ordinary sockets. Partition sockets into right vertices, forbidding two sockets of one star, two matching sockets, or three ordinary sockets at a right vertex. For three stars keep only partitions with all left vertices in one cyclic strong component. Canonicalize by permuting stars and sorting right vertices by their neighborhoods and matching partners. Enumerate all lists of the stipulated sizes, excluding equal endpoint lists on a path. At each star try all triples of distinct list colors, removing used colors at common right vertices before proceeding. These definitions give the following counts, with color names retained.
+\[
+\begin{array}{c|rrr}
+ \text{stars}&\text{types}&\text{list assignments}&\text{failures}\\\hline
+ 1&1&120&0\\2&7&21676&0\\3&24&123864&24
+\end{array}
+\]
+All failures are relabelings of the same arrangement. There are three shared right vertices $v_i$ between $x_i,x_{i+1}$ and one private $w_i$ at each $x_i$, indices modulo three. Each $w_i$ has the list of the opposite shared vertex, and the three shared lists are the pairs of one three-element set. Each right vertex has $Z$-degree one. The three matching sockets therefore go to the shared vertices. The directed transfers compose to a transposition on the two starting colors.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[every node/.style={font=\small},line width=.8pt]
+\foreach \i in {0,1,2}{
+\coordinate (x\i) at ({90-120*\i}:1);
+\coordinate (v\i) at ({30-120*\i}:1);
+\coordinate (w\i) at ({90-120*\i}:1.75);}
+\foreach \i/\j in {0/1,1/2,2/0}{
+\draw (w\i)--(x\i)--(v\i);
+\draw[ink,very thick,-{Stealth[length=2mm]},shorten >=3pt] (v\i)--(x\j);
+\node[circle,fill=ink,inner sep=2pt] at (x\i) {};
+\node[fill=white,draw,circle,inner sep=1.5pt] at (v\i) {};
+\node[fill=white,draw,circle,inner sep=1.5pt] at (w\i) {};}
+\node[left] at (x0) {$x_0$};\node[right] at (v0) {$v_0$};
+\node[right] at (w0) {$w_0$};
+\end{tikzpicture}
+\caption{The exceptional three-center interface. Arrows are matching edges. An ordinary path ends at each open vertex. Recoloring those paths releases the obstruction.}
+\end{figure}
+
+For $|X|\le3$ the exceptional case has no further interfaces. The ordinary edges pair the six right ends into three paths, besides disjoint ordinary cycles. Reopen these paths. For endpoint labels $b,d$ let $R$ be the set of feasible ordered first and last edge colors. On one edge $R=\{(p,p):p\notin\{b,d\}\}$. Appending label $e\ne d$ replaces $R$ by
+\[
+ \{(p,q):q\notin\{d,e\},\ \exists s\ne q,\ (p,s)\in R\}.
+\]
+Closure of the triples $(b,d,R)$ under these four-label transitions yields 360 states. Induction on length gives exhaustiveness. At each of six ends the old edge color and the label are the two elements outside the old list. Try their $2^6$ orders, the 15 pairings, and all triples of states containing the ordered old edge colors and correct labels. For each triple try all simultaneous choices of one pair per relation, recompute the six lists and test the three stars. All 569152 triples admit a choice. Thus the old paths can be filled independently with the chosen ends. The functions testing these two finite assertions enumerate sockets and relations directly by backtracking. The number of unsolvable \emph{final} triples is zero; the 24 failures concern frozen ordinary edges only.
+\end{proof}
+
+\head{An exact small system}
+For arbitrary $k=|X|$, keep all $3k$ edges incident with $X$. Cut the ordinary cycle edges at all $r'\le3k$ ordinary neighbors of $X$. The total number of ordinary path ends there is $2r'-2k\le4k$. Record one pair of endpoint colors per path, constrained by its exact relation above, including return paths. Impose label avoidance and pairwise distinctness at each retained star. Ordinary cycles without ports extend independently. Restriction and path reconstruction prove equivalence in both directions, giving at most $7k$ four-valued variables and a $4^{7k}\operatorname{poly}(|G|)$ decision algorithm for prescribed $P$.
+
+\subsection{Small color classes across bridges}
+\begin{theorem}[Extension of a prescribed coloring]\label{hindthm}
+Every proper five-coloring of a subcubic graph having a color class of size at most three extends to a five-total-coloring. In particular every counterexample to Hind's Problem 4.1 has at least twenty vertices.
+\end{theorem}
+\begin{proof}
+First, a subcubic graph $B$ with a matching covering all cubic vertices embeds in a cubic graph with a specified perfect matching without increasing $|X|$. Take two copies, retaining labels on the first and using only ordinary labels on the second. For each unit of missing degree at $v$ introduce a private diamond $K_4-pq$ and attach its nonadjacent vertices $p,q$ to the two copies of $v$. Greedy ordinary labeling of new vertices works by degree three. Take the two copies of the covering matching. At each exposed vertex use both attachments of one diamond. Every diamond has an internal matching completing whichever of these two boundary states occurs. In particular, a designated exposed degree-two vertex has its unique attachment in the perfect matching. Restrict Theorem~\ref{three} to obtain the unpinned assertion for each block.
+
+A block with a singleton $a$-class $\{x\}$ accepts any legal incoming color $c$ at a port $\rho$. If there is a second port and the accepted set $A$ omits a legal color, then $|A|\le3$. Join three copies at their $\rho$ to a new vertex labeled $d\notin\{a,f(\rho)\}$ with $|A-\{d\}|\le2$ (when $|A|=3$, choose $d$ in $A-\{a\}$). This graph has three $a$ vertices and a matching covering all cubic vertices: use variant 1 and the central bridge in the first copy, and variant 2 in the other two. The cubic embedding and Theorem~\ref{three} require three distinct colors at the center, a contradiction.
+
+For a unique port, if $c=a$, use variant 1 and the cubic embedding. The attachment at $\rho$ belongs to $P$ and has ordinary endpoints, so receives $a$. If $c\ne a$ and $x=\rho$, color a perfect matching of $B-\rho$ with $a$. In the remaining cycles temporarily label $\rho$ with $c$ and use the four-color cycle rule. If $c\ne a$ and $x\ne\rho$, use variant 3 to color a perfect matching of $B-x$ with $a$. Erase the $a$ label at $x$. The port has one remaining edge. Pin it to a color avoiding $c$ and its ordinary endpoint labels. Lemma~\ref{oneedge} applies since the original labels were proper.
+
+At most one block has two or three vertices in $X$. Root the bridge tree there if such a block exists. Extend on the root using its covering matching and the cubic embedding. Every other block accepts any legal input by the singleton result or Theorem~\ref{ports}. Singletons and outgoing bridges are handled by the same two-available-colors count as before. The proof also covers partial labels by greedy completion outside color $a$. Failure requires all five classes to contain at least four vertices.
+\end{proof}

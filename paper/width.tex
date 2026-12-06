@@ -1,0 +1,29 @@
+\section{The unique undecided width}
+The unrestricted precolored-matching theorem already fails in maximum degree four \cite[Theorem 14]{ed}. Its neighboring leaf colors need not give proper vertex labels. The restriction to proper labels changes the first available negative example. The following construction uses the balance of a matching across the shores of a regular bipartite graph, a device also used by Hind \cite[Section 3]{hind}.
+
+\begin{theorem}\label{widththm}
+Every labeled input extends at width $r\le3$. For every $r\ge5$ there is a three-colorable, $r$-edge-colorable counterexample using two labels. At widths five and six there are examples of orders 86 and 31, respectively.
+\end{theorem}
+\begin{proof}
+At width three apply \cite[Theorem 8]{ed} to the precolored leaf matching. For width two the underlying components are paths and cycles. Only path ends can be labeled, and with three colors a path can be colored greedily, avoiding the final label and preceding edge color at its last edge. Cycles have three-edge-colorings. At smaller widths the conclusion is immediate.
+
+Take $K_{b,b}$, $b=r-1$, label its shores $\alpha,\beta$, delete $xy$ and connect both $x,y$ to a common unlabeled vertex $s$. On the remaining bipartite edges only $b$ ordinary colors are available. All vertices except $x,y$ see them all. The two exceptions miss the same ordinary color $\delta$, since every color hits equally many vertices on either side. Thus $xs,ys$ must use distinct colors from $\{\beta,\delta\}$ and $\{\alpha,\delta\}$ respectively. At least one special color is used at $s$. More precisely an external forbidden set of size at most two permits completion exactly when it omits at least one special color: choose $\delta$ outside the forbidden set and prescribe it on $xy$ in an ordinary factorization before deleting that edge.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[line width=.8pt,every node/.style={font=\small}]
+\node[draw,circle,inner sep=3pt] (z) at (0,0) {$z$};
+\node[draw,circle,inner sep=3pt] (s) at (2,0) {$s$};
+\draw[thick,ink] (z)--(s);
+\draw (z)--(-.7,.45) (z)--(-.7,-.45);
+\foreach \i/\y in {1/.78,2/-.78}{
+\node[draw,rounded corners,fill=ink!5,minimum height=9mm,minimum width=32mm] (b\i) at (5,\y) {$K_{b,b}-xy$};
+\draw (s)--([yshift=2mm]b\i.west) (s)--([yshift=-2mm]b\i.west);
+}
+\node[below] at (1,-.1) {spoke};
+\end{tikzpicture}
+\caption{One branch at the center $z$. Each bipartite block consumes at least one of $\alpha,\beta$ at $s$. The spoke must avoid both.}
+\end{figure}
+
+Give a center $z$ exactly $r$ neighbors $s$, with two private blocks at each $s$. Each $s$ has degree five and must use both special colors on its four block edges. The $r$ spokes at $z$ have only $r-1$ colors left. The labeled vertices have degree $r-1$ and the two special labels extend to a three-coloring (give the $s$ a third color and $z$ a shore color). For an ordinary $r$-edge-coloring give the spokes distinct colors. At each $s$ allocate four distinct remaining colors to its block edges. To realize one pair $t,h$, factor the block with $r-1$ colors excluding $h$, prescribe $t$ on $xy$ and replace it by the two colors $t,h$. At $r=5$ the counts are $1+5+10\cdot8=86$ and $5+10\cdot17=175$. For $r\ge6$ three blocks can instead share $s$ without spokes, requiring three occurrences of only two specials. Use six distinct ordinary edge colors at $s$ in the underlying coloring and the same factorization rule. For $r=6$ this gives $1+3\cdot10=31$ vertices and 78 edges.
+\end{proof}
+At width four the two-block construction would overload $s$ after adding its spoke. This capacity is also what allows a single uncovered vertex to be repaired in the next section.
